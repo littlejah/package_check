@@ -11,6 +11,12 @@
 #include <QTextEdit>
 #include <QVBoxLayout>
 
+
+
+
+
+
+
 namespace {
 
 // Исход загрузки одного nrx. loaded == false не всегда значит, что модуль
@@ -22,6 +28,20 @@ struct ModuleLoadResult
     bool loaded = false;
     QString message;
 };
+
+QStringList gGlobalCommands;
+QStringList gLocalComands;
+
+bool GetListsByIterator(void)
+{
+    AcEdCommandIterator* pIter = acedRegCmds->iterator();
+    if (pIter != nullptr)
+    {
+
+    }
+    return false;
+}
+
 
 // Сливает списки из нескольких cfg одного пакета, сохраняя первое написание имени.
 void appendUnique(QStringList& list, const QStringList& extra)
@@ -84,13 +104,13 @@ bool isCommandRegistered(const QString& name)
         return true;
     if (acedRegCmds->lookupGlobalCmd(global.c_str()) != nullptr)
         return true;
-
+    
 #if defined(CURRENT_NC26)
     return lispGetCName(local) || lispGetCName(global);
 #else
     return false;
 #endif
-
+   
 }
 
 // Команды, которых нет в стеке nanoCAD. Порядок исходного списка сохраняется,
@@ -321,7 +341,10 @@ void package_check_cmd()
     QList<ModuleLoadResult> loadedModules;
     for (const PackageModule& module : package.modules)
         loadedModules.append(loadPackageModule(module));
-
+    
+#if defined(CURRENT_NC26)
+    GetListsByIterator();
+#endif
     const QStringList catalogMissing = missingCommands(catalog);
     const QStringList menuMissing = missingCommands(menu);
     const QStringList toolbarMissing = missingCommands(toolbars);

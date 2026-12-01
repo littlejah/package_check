@@ -15,6 +15,9 @@
 
 namespace {
 
+   
+
+
 // Добавляет непустое имя, если такого ещё нет. Сравнение без регистра:
 // в nanoCAD APP_INSERT_DM и app_insert_dm — одна команда.
 void appendUnique(QStringList& list, const QString& value)
